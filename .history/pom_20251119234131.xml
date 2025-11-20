@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.mycompany</groupId>
+    <artifactId>QLTourDL</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>23</maven.compiler.release>
+        <exec.mainClass>com.mycompany.qltourdl.QLTourDL</exec.mainClass>
+        <maven.compiler.args>--add-opens=java.base/java.lang.ref=ALL-UNNAMED</maven.compiler.args>
+        <exec.vmArgs>--add-opens=java.base/java.lang.ref=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED</exec.vmArgs>
+    </properties>
+    <repositories>
+        <repository>
+            <id>hypergraphdb</id>
+            <url>http://hypergraphdb.org/maven</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.hypergraphdb</groupId>
+            <artifactId>hgdb</artifactId>
+            <version>1.3</version> 
+        </dependency>
+
+        <dependency>
+            <groupId>org.hypergraphdb</groupId>
+            <artifactId>hgbdbje</artifactId>
+            <version>1.3</version>
+        </dependency>
+        
+        <!-- JFreeChart -->
+        <dependency>
+            <groupId>org.jfree</groupId>
+            <artifactId>jfreechart</artifactId>
+            <version>1.5.4</version>
+        </dependency>
+        
+    </dependencies>
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.13.0</version>
+            <configuration>
+                <release>23</release> 
+                <compilerArgs>
+                    <arg>${maven.compiler.args}</arg> 
+                </compilerArgs>
+            </configuration>
+        </plugin>
+        
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.1.0</version>
+            <configuration>
+                <mainClass>com.mycompany.qltourdl.QLTourDL</mainClass>
+            </configuration>
+        </plugin>
+        
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <version>3.3.0</version>
+            <configuration>
+                <archive>
+                    <manifest>
+                        <mainClass>com.mycompany.qltourdl.QLTourDL</mainClass>
+                    </manifest>
+                    <manifestEntries>
+                        <Add-Opens>java.base/java.lang.ref java.base/java.lang java.base/java.util java.base/sun.nio.ch</Add-Opens>
+                    </manifestEntries>
+                </archive>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+</project>
